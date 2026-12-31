@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#06122b">
+<title>ZARA AI</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <h1>ZARA</h1>
+  <button id="openSettings">Settings</button>
+</header>
+<section class="stage">
+  <div id="orb" class="orb" aria-hidden="true"><i></i><i></i><b></b></div>
+  <p id="status" role="status">Taiyaar</p>
+</section>
+<main id="chat" aria-live="polite"></main>
+<div class="controls">
+  <button id="mic">Bolein</button>
+  <button id="stop">Chup ho jao</button>
+  <label><input type="checkbox" id="loop"> Lagatar baat</label>
+</div>
+<div class="composer">
+  <input id="input" placeholder="Message likhiye" autocomplete="off" maxlength="2000">
+  <button id="send">Bhejein</button>
+</div>
+<dialog id="settings">
+  <h2>Settings</h2>
+  <label>Aapka naam<input id="userName" maxlength="40"></label>
+  <label>Backend URL (khali = demo mode)<input id="backendUrl" type="url" placeholder="https://...workers.dev"></label>
+  <label>Access code (Worker ka APP_PIN)<input id="pin" type="password" autocomplete="off"></label>
+  <label>Language<select id="lang"><option value="hi-IN">Hindi / Hinglish</option><option value="en-IN">English (India)</option></select></label>
+  <label>Awaaz (female wali chunein)<select id="voice"></select></label>
+  <button id="preview">Awaaz suniye</button>
+  <label><input type="checkbox" id="autoSpeak"> Jawab bolkar sunayein</label>
+  <button id="test">Connection test karein</button>
+  <p id="testResult"></p>
+  <button id="clear">Chat history delete karein</button>
+  <button id="save">Save karein</button>
+  <button id="close">Band karein</button>
+</dialog>
+<script type="importmap">
+{"imports":{
+"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/",
+"@pixiv/three-vrm":"https://cdn.jsdelivr.net/npm/@pixiv/three-vrm@3.4.2/lib/three-vrm.module.min.js"
+}}
+</script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
